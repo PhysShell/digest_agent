@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digest_agent"
+version = "0.1.0"
+description = "Local LLM-powered digest agent"
+authors = [{name = "physshell"}]
+dependencies = [
+    "telethon>=1.36.0",
+    "pyyaml>=6.0.2", 
+    "llama-cpp-python>=0.2.84",
+    "jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.23",
+    "hypothesis>=6.112",
+    "freezegun>=1.5",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-q",
+    "--cov=.",
+    "--cov-report=term-missing",
+    "--tb=short"
+]
+markers = [
+    "e2e: end-to-end tests",
+    "integration: integration tests", 
+    "unit: unit tests",
+    "contract: contract/port tests"
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true

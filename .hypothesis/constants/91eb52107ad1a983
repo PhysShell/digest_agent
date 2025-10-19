@@ -1,0 +1,4 @@
+# file: /home/physshell/Documents/repos/digest_agent/summarizer/llama_local.py
+# hypothesis_version: 6.136.9
+
+[0.3, 0.9, 256, 4096, 'choices', 'content', 'message', 'models', 'role', 'system', 'user', 'Нет новых сообщений.']

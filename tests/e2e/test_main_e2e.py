@@ -146,7 +146,7 @@ def test_load_config(path='config.yaml'):
 
 import main
 main.load_config = test_load_config
-main()
+main.main()
 """],
             cwd=str(project_root),
             capture_output=True,

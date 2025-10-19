@@ -1,0 +1,4 @@
+# file: /home/physshell/Documents/repos/digest_agent/renderers/html_renderer.py
+# hypothesis_version: 6.136.9
+
+['%Y-%m-%d %H:%M', 'digest.html', 'utf-8', '{content}', '{dt}']
