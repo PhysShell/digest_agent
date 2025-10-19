@@ -68,6 +68,7 @@ def main():
             api_hash=str(tg_cfg["api_hash"]),
             chats=tg_cfg.get("chats") or None,
             limit_per_chat=int(tg_cfg.get("limit_per_chat", 30)),
+            overall_limit=tg_cfg.get("overall_limit"),
         )
     
     print("📱 Fetching messages from Telegram...")
@@ -77,7 +78,13 @@ def main():
         print("ℹ️ No new messages found (or no access to chats).")
         return
 
-    print(f"📥 Found {len(msgs)} messages")
+    # Apply overall limit if configured
+    overall_limit = tg_cfg.get("overall_limit")
+    if overall_limit and len(msgs) > overall_limit:
+        print(f"📊 Limiting messages: {len(msgs)} → {overall_limit} (overall_limit)")
+        msgs = msgs[:overall_limit]
+
+    print(f"📥 Processing {len(msgs)} messages")
 
     # 2) LLM summarizer (local)
     llm_cfg = cfg.get("llm", {})

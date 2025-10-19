@@ -7,7 +7,8 @@ sources:
     api_hash: null         # Will be overridden by TG_API_HASH env var  
     session: ".tg_session" # Telethon session file, will be created automatically
     chats: []              # Empty = all dialogs; otherwise list ID/username
-    limit_per_chat: 30
+    limit_per_chat: 1     # Limit for testing - max messages per channel
+    overall_limit: 1      # Total limit across all chats/channels
 
 llm:
   mode: local

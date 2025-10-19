@@ -29,6 +29,7 @@
 
       # LLM dependencies
       llama-cpp-python
+      huggingface-hub
     ]);
   in
   {

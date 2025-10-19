@@ -86,4 +86,4 @@ result-*
 *.swo
 .#*
 #*#
-.deps_installed
+.direnv/

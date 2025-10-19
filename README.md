@@ -282,4 +282,8 @@ This project is open source. Feel free to use, modify, and distribute.
 
 ---
 
+### Todo:
+
+1. Look into CMAKE_ARGS="-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS" for llama-cpp-python
+
 **Happy digesting! 🚀**
