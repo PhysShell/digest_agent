@@ -64,6 +64,7 @@ models/*.gguf
 digest.html
 test_digest.html
 benchmarks/results.csv
+.env
 
 # Logs
 *.log

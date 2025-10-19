@@ -1,10 +1,10 @@
 # main.py
 from __future__ import annotations
 import sys
-import yaml
 import os
 from pathlib import Path
 
+from config_loader import load_config, mask_secrets
 from connectors.telegram_connector import TelegramConnector
 from summarizer.llama_local import LocalSummarizer
 from renderers.html_renderer import HtmlRenderer
@@ -25,18 +25,22 @@ if USE_FAKE:
         def summarize(self, text, max_points=5): 
             return "• Тестовое сообщение получено\n• Новости о технологиях обработаны"
 
-def load_config(path: str = "config.yaml") -> dict:
-    """Load configuration from YAML file"""
-    try:
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-        return data or {}
-    except FileNotFoundError:
-        print(f"⚠️ Config file {path} not found, using defaults")
-        return {}
+def print_performance_info():
+    """Print performance tuning information"""
+    omp = os.getenv("OMP_NUM_THREADS")
+    openblas = os.getenv("OPENBLAS_NUM_THREADS")
+    if omp or openblas:
+        print(f"⚡ Performance: OMP_NUM_THREADS={omp}, OPENBLAS_NUM_THREADS={openblas}")
 
 def main():
     """Main entry point for the digest agent"""
     cfg = load_config()
+    print_performance_info()
+    
+    # Print config info (with secrets masked)
+    masked_cfg = mask_secrets(cfg)
+    tg_masked = masked_cfg.get("sources", {}).get("telegram", {})
+    print(f"📱 Telegram: api_id={tg_masked.get('api_id')}, api_hash={tg_masked.get('api_hash', '****')}")
 
     # 1) Data sources: Telegram (minimum for PoC)
     tg_cfg = cfg.get("sources", {}).get("telegram", {})
@@ -52,8 +56,10 @@ def main():
         telegram = telegram_cls()
     else:
         if not tg_cfg.get("api_id") or not tg_cfg.get("api_hash"):
-            print("❌ Telegram API credentials not configured in config.yaml")
-            print("Get them from https://my.telegram.org")
+            print("❌ Telegram API credentials not configured")
+            print("💡 Set TG_API_ID and TG_API_HASH environment variables")
+            print("   Get them from https://my.telegram.org") 
+            print("   Put them in .env file (copy from .env.template)")
             return
         
         telegram = telegram_cls(

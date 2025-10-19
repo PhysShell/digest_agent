@@ -1,8 +1,10 @@
 sources:
   telegram:
     enabled: true
-    api_id: 123456         # Replace with your API ID from https://my.telegram.org
-    api_hash: "YOUR_API_HASH"  # Replace with your API hash
+    # API credentials loaded from environment variables (TG_API_ID, TG_API_HASH)
+    # Get them from https://my.telegram.org and put in .env file
+    api_id: null           # Will be overridden by TG_API_ID env var
+    api_hash: null         # Will be overridden by TG_API_HASH env var  
     session: ".tg_session" # Telethon session file, will be created automatically
     chats: []              # Empty = all dialogs; otherwise list ID/username
     limit_per_chat: 30
