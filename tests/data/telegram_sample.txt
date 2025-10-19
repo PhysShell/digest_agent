@@ -1,0 +1,8 @@
+[TechNews] Вышел Python 3.13 с улучшенным GIL и новыми возможностями для разработчиков
+[DevChannel] Telegram объявил о новом API для интеграции с LLM-моделями
+[LocalNews] В Казахстане открылся новый дата-центр Google Cloud
+[CryptoChannel] Биткоин достиг нового максимума за текущий год
+[StartupNews] Новые стартапы в сфере AI получили рекордные инвестиции
+[TechReview] GitHub Copilot получил обновления для лучшей поддержки Python
+[MachineLearning] OpenAI анонсировала улучшения в GPT-4 Turbo
+[WebDev] React 19 выйдет с новыми хуками и улучшенной производительностью

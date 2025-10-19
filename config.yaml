@@ -1,0 +1,22 @@
+sources:
+  telegram:
+    enabled: true
+    api_id: 123456         # Replace with your API ID from https://my.telegram.org
+    api_hash: "YOUR_API_HASH"  # Replace with your API hash
+    session: ".tg_session" # Telethon session file, will be created automatically
+    chats: []              # Empty = all dialogs; otherwise list ID/username
+    limit_per_chat: 30
+
+llm:
+  mode: local
+  model_path: "models/qwen2.5-3b-instruct-q4_k_m.gguf"  # Model will be auto-downloaded
+  max_points: 5
+  context: 4096
+
+output:
+  path: "digest.html"
+  open_after_render: false
+
+schedule:
+  # External scheduling via cron/systemd
+  enabled: false
