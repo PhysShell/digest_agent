@@ -50,6 +50,7 @@ ipython_config.py
 htmlcov/
 .tox/
 .nox/
+.hypothesis/
 
 # mypy
 .mypy_cache/
